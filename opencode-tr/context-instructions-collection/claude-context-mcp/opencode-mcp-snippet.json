@@ -1,0 +1,15 @@
+{
+  "//": "Merge the claude-context entry into the \"mcp\" object of opencode.json (global ~/.config/opencode/opencode.json or per-project). Env values shown as {env:VAR} placeholders — fill with real values or export them; never commit secrets. Key is \"environment\" in current OpenCode; if your version rejects it, rename to \"env\". Requires: npx (Node >= 20), an embedding provider key, and a Milvus endpoint+token (Zilliz Cloud free tier or self-hosted).",
+  "mcp": {
+    "claude-context": {
+      "type": "local",
+      "command": ["npx", "-y", "@zilliz/claude-context-mcp@latest"],
+      "enabled": true,
+      "environment": {
+        "OPENAI_API_KEY": "{env:OPENAI_API_KEY}",
+        "MILVUS_ADDRESS": "{env:MILVUS_ADDRESS}",
+        "MILVUS_TOKEN": "{env:MILVUS_TOKEN}"
+      }
+    }
+  }
+}
